@@ -1,74 +1,65 @@
-# React + TypeScript + Vite
+# Frontend React Test Task — Interactive Matrix Table
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live demo (GitHub Pages):
+https://saharij.github.io/table-test-task/
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This project implements an interactive matrix table. The UI generates a matrix of random 3‑digit values and supports live statistics and interactions such as nearest‑value highlighting and row percentage heatmaps.
 
-## React Compiler
+## How To Use
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1) Generate the matrix
 
-## Expanding the ESLint configuration
+- The table is generated automatically on first render using the default values.
+- Changing **Rows (M)** or **Columns (N)** enables the **Generate** button.
+- Click **Generate** to rebuild the matrix with the new size.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 2) Update values
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Click any cell to **increase its value by 1**.
+- Row sums and percentile values update immediately.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 3) Highlight nearest values
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Hover any cell to highlight the **X nearest values** in the entire matrix.
+- X is controlled by the **Nearest cells (X)** input.
+
+### 4) View row percentages + heatmap
+
+- Hover a **Sum** cell to switch that row into **percentage mode**.
+- Each cell shows its percent of the row total.
+- A heatmap background represents the cell value **relative to the max in that row**.
+
+### 5) Row actions
+
+- **Delete row:** Click the delete icon in the row header.
+- **Add row:** Click **Add row** to append a new row using the current column count.
+
+## Parameters
+
+- **M (Rows):** number of rows (0–100)
+- **N (Columns):** number of columns (0–100)
+- **X (Nearest cells):** number of nearest values to highlight (0–M×N)
+
+## Additional Info
+
+The table includes:
+
+- A **Sum** column for each row
+- A **60th percentile** row for each column
+
+## Tech Stack
+
+- React + TypeScript
+- React Context for state management
+- No external UI libraries
+
+## Run Locally
+
+Clone the project and run these commands in the terminal
+
+```bash
+npm install
+npm run dev
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-# table-test-task
