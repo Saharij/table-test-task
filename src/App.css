@@ -1,0 +1,255 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 10px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+header {
+  display: grid;
+  gap: 0.5rem;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+  margin: 0;
+  color: var(--ink);
+}
+
+.subtitle {
+  max-width: 60ch;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 1rem 1.5rem;
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+}
+
+.control {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 130px;
+}
+
+.control label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.control input {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 0.55rem 0.75rem;
+  font-size: 14px;
+  background: white;
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+.button-primary {
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #1a0d00;
+  padding: 0.7rem 1.4rem;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font-display);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.button-primary:not(.button-primary-disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+.button-primary-disabled {
+  background: var(--disabled);
+  color: var(--link-muted);
+  cursor: not-allowed;
+}
+
+.icon-delete {
+  width: 24px;
+  height: 24px;
+  fill: var(--ink-muted);
+}
+
+.icon-delete:hover {
+  cursor: pointer;
+  transform: scale(1.08);
+  fill: #ff2400;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow-strong);
+  max-height: 75vh;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+th,
+td {
+  padding: 12px 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+th {
+  font-family: var(--font-display);
+  font-size: 14px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+td:not(.percentile):not(.sum-col):hover {
+  cursor: pointer;
+}
+
+.corner {
+  width: 150px;
+}
+
+.row-header {
+  text-align: left;
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.row-header div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+
+.sum-col {
+  background: rgba(0, 0, 0, 0.03);
+  font-weight: 600;
+}
+
+.nearest {
+  background: rgba(255, 200, 120, 0.45);
+  transition: background 0.3s ease;
+}
+
+.percentile {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.empty {
+  padding: 2rem;
+  text-align: center;
+  font-family: var(--font-display);
+  color: var(--ink-muted);
+}
+
+@media (max-width: 1024px) {
+  .controls {
+    padding: 0.9rem 1.1rem;
+  }
+
+  .control {
+    min-width: 110px;
+  }
+
+  .icon-delete {
+    width: 18px;
+    height: 18px;
+  }
+
+  button.primary {
+    padding: 0.65rem 1.2rem;
+    font-size: 14px;
+  }
+
+  table {
+    min-width: 640px;
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .control label {
+    font-size: 10px;
+  }
+
+  .table-wrap {
+    max-height: 65vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .corner {
+    width: 120px;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.9rem;
+  }
+
+  .icon-delete {
+    width: 16px;
+    height: 16px;
+  }
+
+  table {
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+
+  .table-wrap {
+    max-height: 50vh;
+  }
+}
